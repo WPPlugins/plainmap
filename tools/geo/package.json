@@ -1,0 +1,14 @@
+{
+  "name": "plainmap-geo-tools",
+  "private": true,
+  "description": "Generators for the outline and name files the plugin ships. Run by hand to make them again; not loaded when the plugin runs.",
+  "type": "module",
+  "dependencies": {
+    "d3-geo": "3.1.2",
+    "i18n-iso-countries": "7.14.0",
+    "topojson-client": "3.1.0",
+    "topojson-simplify": "3.0.3",
+    "us-atlas": "3.0.1",
+    "world-atlas": "2.0.2"
+  }
+}

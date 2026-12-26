@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "plainmap/region-map",
+	"title": "Region map",
+	"category": "widgets",
+	"description": "Shows one of your saved region maps.",
+	"icon": "location-alt",
+	"keywords": [ "map", "region", "states", "countries", "choropleth" ],
+	"textdomain": "plainmap",
+	"attributes": {
+		"mapId": {
+			"type": "integer",
+			"default": 0
+		}
+	},
+	"supports": {
+		"align": [ "wide" ],
+		"html": false,
+		"customClassName": false
+	},
+	"editorScript": "file:./edit.js"
+}

@@ -1,0 +1,40 @@
+DATA FILES AND THEIR LICENCES
+
+Every data file this plugin ships is listed here with where it comes from and under what licence. All are compatible with the plugin's own licence (GPL v2 or later). Nothing is fetched at run time. The files are made ahead of time by tools/geo/generate.mjs from the packages pinned in tools/geo/package.json, and a second run reproduces them byte for byte.
+
+assets/outlines/us-states.js
+  The 50 states and DC as SVG paths in the Albers USA layout, with Alaska and Hawaii inset.
+  Made from us-atlas 3.0.1 (states-albers-10m.json), which repackages the US Census Bureau's cartographic boundary files (2017 edition).
+  Licence of the source: the Census files are works of the US federal government and so in the public domain. The repackaging (us-atlas) is ISC, which the Free Software Foundation lists as compatible with the GNU GPL.
+
+assets/outlines/world-countries.js
+  The world's countries as SVG paths in the Equal Earth projection, without Antarctica and a few uninhabited territories.
+  Made from world-atlas 2.0.2 (countries-50m.json), which repackages Natural Earth 1:50m countries, version 4.1.0.
+  Licence of the source: Natural Earth. "All versions of Natural Earth raster + vector map data found on this website are in the public domain" (naturalearthdata.com/about/terms-of-use). The repackaging (world-atlas) is ISC.
+
+includes/regions/us-states.php and includes/regions/world-countries.php
+  Region key to display name, read by the server.
+  Made from the same atlas packages for the US. For the world: the English names of i18n-iso-countries 7.14.0, with a short hand list of the names people use, and Natural Earth's names for the three features that have no ISO number.
+  Licence of the sources: i18n-iso-countries is MIT. Natural Earth is public domain. The hand list is this plugin's own, GPL v2 or later.
+
+assets/admin/match/us-states.js and assets/admin/match/world-countries.js
+  Spelling to region key, read by the Maps screen only (never loaded for visitors).
+  Made from the names and codes above (ISO 3166 two- and three-letter codes through i18n-iso-countries, US FIPS codes through us-atlas), the IOC (Olympic) codes, and a hand list of common alternative spellings.
+  Licence of the sources: as above. The hand lists are this plugin's own.
+
+Build-time packages that run only on the developer's machine and never ship: d3-geo (ISC), topojson-client (ISC), topojson-simplify (ISC).
+
+LEFT OUT ON PURPOSE
+
+- The npm package "world-countries" is under the Open Database License, which the Free Software Foundation's list does not show as GPL-compatible. An early prototype used it for its spelling list. This plugin does not.
+- Disputed borders follow Natural Earth's default view, as repackaged by world-atlas. Three features that have no ISO number get keys of the plugin's own: XK Kosovo, XC Northern Cyprus, XS Somaliland. Antarctica, the Indian Ocean Territories, the Siachen Glacier, the French Southern Lands and the Ashmore and Cartier Islands are not drawn.
+
+RE-MAKING THE FILES
+
+From the plugin's own folder (this works from the unzipped plugin, with Node 20 or newer and an internet connection to npm):
+
+  cd tools/geo
+  npm ci
+  node generate.mjs
+
+This writes every file listed above, in place. A second run, or a run on a clean copy of the plugin, produces files byte for byte the same as the ones shipped, so a copy of the plugin folder made before the run can be compared with it afterwards (for example with "diff -r").

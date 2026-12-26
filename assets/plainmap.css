@@ -1,0 +1,455 @@
+/* The map's styles, scoped to .plainmap. Restyle through the custom properties below; ink and paper follow a block theme's contrast and base colours, so on another theme set them to the page's text and background. */
+.plainmap {
+	--plainmap-ink: var(--wp--preset--color--contrast, #1b1f23);
+	--plainmap-paper: var(--wp--preset--color--base, #fff);
+	--plainmap-well: #e6e9ec;
+	--plainmap-well: color-mix(in srgb, var(--plainmap-ink) 10%, var(--plainmap-paper));
+	--plainmap-muted: #566069;
+	--plainmap-rule: #c4cbd1;
+	--plainmap-rule: color-mix(in srgb, var(--plainmap-ink) 22%, var(--plainmap-paper));
+	--plainmap-focus: #0b5f7a;
+	container-type: inline-size;
+	position: relative;
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 1.5em 0;
+	font-family: inherit;
+	font-size: 0.9375rem;
+	line-height: 1.4;
+}
+.plainmap *,
+.plainmap *::before,
+.plainmap *::after {
+	box-sizing: border-box;
+}
+
+/* Before the script runs (or when it never does) the box holds a plain table. */
+.plainmap .plainmap-data {
+	width: 100%;
+	border-collapse: collapse;
+}
+.plainmap .plainmap-data caption {
+	padding: 0 0 0.5em;
+	text-align: left;
+	font-weight: 600;
+}
+.plainmap .plainmap-data th,
+.plainmap .plainmap-data td {
+	padding: 0.35em 0.6em;
+	text-align: left;
+	border-bottom: 1px solid var(--plainmap-rule);
+}
+.plainmap-note-editor {
+	margin: 0.5em 0;
+	padding: 0.5em 0.75em;
+	border-left: 4px solid #996800;
+	background: #fcf9e8;
+	color: #1b1f23;
+	font-size: 0.875rem;
+}
+
+.plainmap .plainmap-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75rem 1.25rem;
+	margin-bottom: 0.75rem;
+}
+.plainmap .plainmap-heading {
+	min-width: 0;
+	flex: 1 1 14rem;
+}
+.plainmap .plainmap-title {
+	margin: 0;
+	padding: 0;
+	font-size: 1.25rem;
+	font-size: clamp(1.125rem, 0.95rem + 1cqi, 1.5rem);
+	font-weight: 700;
+	line-height: 1.2;
+	color: inherit;
+}
+.plainmap .plainmap-caption {
+	margin: 0.3rem 0 0;
+	padding: 0;
+	font-size: 0.9375rem;
+	line-height: 1.4;
+	color: inherit;
+	opacity: 0.78;
+}
+.plainmap .plainmap-views {
+	display: inline-flex;
+	flex: none;
+	border: 1px solid var(--plainmap-rule);
+	border-radius: 8px;
+	overflow: hidden;
+	background: var(--plainmap-paper);
+}
+.plainmap .plainmap-view {
+	appearance: none;
+	min-height: 34px;
+	margin: 0;
+	padding: 0 1rem;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--plainmap-ink);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1;
+	text-transform: none;
+	letter-spacing: 0;
+	box-shadow: none;
+	cursor: pointer;
+}
+.plainmap .plainmap-view + .plainmap-view {
+	border-left: 1px solid var(--plainmap-rule);
+}
+.plainmap .plainmap-view:hover {
+	background: var(--plainmap-well);
+}
+.plainmap .plainmap-view:active {
+	background: var(--plainmap-rule);
+}
+.plainmap .plainmap-view[aria-pressed="true"] {
+	background: var(--plainmap-ink);
+	color: var(--plainmap-paper);
+}
+/* A two-tone ring, so it shows on the pressed (dark) button too. */
+.plainmap .plainmap-view:focus-visible {
+	outline: none;
+	box-shadow: inset 0 0 0 2px var(--plainmap-paper), inset 0 0 0 4px var(--plainmap-focus);
+}
+.plainmap .plainmap-table button:focus-visible {
+	outline: 2px solid var(--plainmap-focus);
+	outline-offset: 2px;
+}
+
+.plainmap .plainmap-stage {
+	position: relative;
+	aspect-ratio: var(--plainmap-aspect, 3 / 2);
+	max-height: 44rem;
+	max-height: min(56rem, max(18rem, calc(100svh - 13rem)));
+	margin-inline: auto;
+	color: var(--plainmap-ink);
+	outline: none;
+}
+.plainmap .plainmap-stage.is-table {
+	aspect-ratio: auto;
+	max-height: none;
+}
+.plainmap .plainmap-mapview,
+.plainmap .plainmap-tableview {
+	position: absolute;
+	inset: 0;
+}
+.plainmap .plainmap-stage.is-table .plainmap-tableview {
+	position: static;
+	max-height: 28rem;
+}
+.plainmap .plainmap-svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	touch-action: manipulation;
+	outline: none;
+}
+/* Regions are cut from the page by a hairline in the page's colour. */
+.plainmap .plainmap-reg {
+	stroke: var(--plainmap-paper);
+	stroke-width: 0.75px;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+	cursor: pointer;
+	outline: none;
+	transition: fill 0.2s ease-out;
+	-webkit-tap-highlight-color: transparent;
+}
+.plainmap .plainmap-reg:active {
+	filter: brightness(0.93);
+}
+.plainmap .plainmap-reg.is-nodata {
+	cursor: default;
+}
+/* Too small to see at this size: a dot in its own colour. */
+.plainmap .plainmap-reg.is-tiny {
+	stroke: var(--plainmap-c, currentColor);
+	stroke-width: 5px;
+}
+.plainmap .plainmap-hatch-bg {
+	fill: var(--plainmap-well);
+}
+.plainmap .plainmap-hatch-ln {
+	stroke: var(--plainmap-rule);
+	stroke-width: 1.25px;
+}
+/* Hovered, focused and selected region: an ink line between two lines in the page's colour, so it shows on any fill. */
+.plainmap .plainmap-o {
+	fill: none;
+	pointer-events: none;
+	vector-effect: non-scaling-stroke;
+	stroke-linejoin: round;
+}
+.plainmap .plainmap-o-out {
+	stroke: var(--plainmap-paper);
+	stroke-width: 4.5px;
+}
+.plainmap .plainmap-o-in {
+	stroke: var(--plainmap-ink);
+	stroke-width: 2px;
+}
+.plainmap .plainmap-o-sel.plainmap-o-out {
+	stroke-width: 6.5px;
+}
+.plainmap .plainmap-o-sel.plainmap-o-in {
+	stroke-width: 3px;
+}
+
+.plainmap .plainmap-tip {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 2;
+	display: grid;
+	gap: 0.15rem;
+	max-width: min(18rem, 90%);
+	padding: 0.55rem 0.8rem 0.6rem;
+	border-radius: 10px;
+	background: var(--plainmap-ink);
+	color: var(--plainmap-paper);
+	font-size: 0.875rem;
+	line-height: 1.3;
+	pointer-events: none;
+	box-shadow: 0 6px 18px rgba(20, 20, 20, 0.26);
+}
+.plainmap .plainmap-tip[hidden] {
+	display: none;
+}
+.plainmap .plainmap-tn {
+	font-weight: 600;
+	opacity: 0.9;
+}
+.plainmap .plainmap-fig {
+	font-size: 1.375rem;
+	font-weight: 700;
+	line-height: 1.15;
+	font-variant-numeric: tabular-nums;
+}
+.plainmap .plainmap-tu {
+	opacity: 0.8;
+}
+.plainmap .plainmap-fig-none {
+	font-weight: 400;
+	font-size: 0.9375rem;
+	opacity: 0.85;
+}
+.plainmap .plainmap-tnote {
+	margin-top: 0.25rem;
+	padding-top: 0.35rem;
+	border-top: 1px solid rgba(128, 128, 128, 0.45);
+	font-size: 0.8125rem;
+	opacity: 0.9;
+	overflow-wrap: anywhere;
+}
+
+/* The legend: title, scale and what hatching means, in one band under the map. */
+.plainmap .plainmap-foot {
+	margin-top: 1rem;
+	max-width: 40rem;
+}
+.plainmap .plainmap-legend {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: 1.5rem;
+	align-items: end;
+}
+.plainmap .plainmap-lt {
+	grid-column: 1 / -1;
+	margin-bottom: 0.5rem;
+	font-weight: 600;
+}
+.plainmap .plainmap-bar,
+.plainmap .plainmap-ends,
+.plainmap .plainmap-steps,
+.plainmap .plainmap-note {
+	grid-column: 1;
+}
+.plainmap .plainmap-bar,
+.plainmap .plainmap-steps i {
+	display: block;
+	height: 12px;
+	border-radius: 3px;
+	box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.22);
+}
+.plainmap .plainmap-ends {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 0.3rem;
+	font-variant-numeric: tabular-nums;
+}
+.plainmap .plainmap-steps {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: 0.25rem;
+}
+.plainmap .plainmap-steps div {
+	display: grid;
+	font-size: 0.875rem;
+	align-content: start;
+	gap: 0.3rem;
+	font-variant-numeric: tabular-nums;
+}
+.plainmap .plainmap-none {
+	grid-column: 2;
+	grid-row: 2 / span 2;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	opacity: 0.85;
+}
+.plainmap .plainmap-none i {
+	flex: none;
+	width: 22px;
+	height: 12px;
+	border-radius: 3px;
+	border: 1px solid var(--plainmap-rule);
+	background: repeating-linear-gradient(135deg, var(--plainmap-rule) 0 2px, var(--plainmap-well) 2px 5px);
+}
+.plainmap .plainmap-note {
+	opacity: 0.8;
+}
+.plainmap .plainmap-live {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.plainmap .plainmap-tableview {
+	overflow: auto;
+	background: var(--plainmap-paper);
+	border: 1px solid var(--plainmap-rule);
+	border-radius: 10px;
+	overscroll-behavior: contain;
+}
+.plainmap .plainmap-table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+	color: var(--plainmap-ink);
+}
+.plainmap .plainmap-table caption {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.plainmap .plainmap-table th,
+.plainmap .plainmap-table td {
+	height: 38px;
+	padding: 0 0.85rem;
+	border: 0;
+	border-bottom: 1px solid var(--plainmap-rule);
+	background: transparent;
+	text-align: left;
+	font-weight: 400;
+	vertical-align: middle;
+}
+.plainmap .plainmap-table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: var(--plainmap-paper);
+	border-bottom: 1px solid var(--plainmap-ink);
+	font-weight: 600;
+}
+.plainmap .plainmap-table button {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 36px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	text-transform: none;
+	letter-spacing: 0;
+	box-shadow: none;
+	cursor: pointer;
+}
+.plainmap .plainmap-table thead button {
+	font-weight: 600;
+}
+.plainmap .plainmap-table a {
+	color: inherit;
+	text-decoration: underline;
+}
+.plainmap .plainmap-table .plainmap-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.plainmap .plainmap-table thead .plainmap-num button {
+	justify-content: flex-end;
+}
+.plainmap .plainmap-arrow {
+	color: var(--plainmap-muted);
+	font-weight: 400;
+	font-size: 0.8125rem;
+}
+.plainmap .plainmap-table tbody th i {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	margin-right: 0.5rem;
+	vertical-align: -2px;
+	border: 1px solid var(--plainmap-rule);
+	border-radius: 4px;
+}
+.plainmap .plainmap-table tbody tr:hover {
+	background: var(--plainmap-well);
+}
+.plainmap .plainmap-table tr.is-sel {
+	background: #e6f0f3;
+}
+
+/* Narrow (a phone, a sidebar): finer borders, steps in a list. */
+@container (max-width: 34rem) {
+	.plainmap .plainmap-reg {
+		stroke-width: 0.5px;
+	}
+	.plainmap .plainmap-legend {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.plainmap .plainmap-none {
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 0.6rem;
+	}
+	.plainmap .plainmap-steps {
+		grid-auto-flow: row;
+		gap: 0.35rem;
+	}
+	.plainmap .plainmap-steps div {
+		grid-template-columns: 1.75rem 1fr;
+		align-items: center;
+		gap: 0.6rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.plainmap .plainmap-reg {
+		transition: none;
+	}
+}
